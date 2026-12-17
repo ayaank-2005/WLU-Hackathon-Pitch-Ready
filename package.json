@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "test": "node --test src/lib/analytics.test.ts"
   },
   "dependencies": {
     "@mediapipe/tasks-vision": "^0.10.34",

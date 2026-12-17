@@ -97,4 +97,5 @@ Speech recognition works best in **Chrome** or **Edge**. Eye tracking needs came
 | `npm run build` | Production build to `dist/` |
 | `npm run preview` | Preview production build |
 | `npm run lint` | TypeScript type checking |
+| `npm test` | Check the script accuracy score (Node.js 22.18+) |
 | `npm run clean` | Remove `dist/` folder |

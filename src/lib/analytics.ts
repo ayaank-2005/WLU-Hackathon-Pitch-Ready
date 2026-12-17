@@ -16,18 +16,18 @@ function calculateScriptAccuracy(script: string, transcript: string): number {
   const spokenWords = normalize(transcript);
   if (scriptWords.length === 0 || spokenWords.length === 0) return 0;
 
-  let j = 0;
-  let matched = 0;
-  for (let i = 0; i < scriptWords.length && j < spokenWords.length; i++) {
-    while (j < spokenWords.length) {
-      if (spokenWords[j] === scriptWords[i]) {
-        matched++;
-        j++;
-        break;
-      }
-      j++;
+  // Longest run of script words said in order, so one missed word doesn't lose the rest.
+  let previous = new Array<number>(spokenWords.length + 1).fill(0);
+  for (const word of scriptWords) {
+    const current = [0];
+    for (let j = 1; j <= spokenWords.length; j++) {
+      current[j] = word === spokenWords[j - 1]
+        ? previous[j - 1] + 1
+        : Math.max(previous[j], current[j - 1]);
     }
+    previous = current;
   }
+  const matched = previous[spokenWords.length];
 
   return Math.round((matched / scriptWords.length) * 100);
 }
